@@ -2,6 +2,18 @@
 
 A RESTful Task Manager application built using Spring Boot. This project allows users to manage their tasks through CRUD operations and demonstrates backend development concepts such as REST APIs, Spring Boot, JPA, Hibernate, and MySQL.
 
+## Current Progress
+
+- ✅ Spring Boot project initialized
+- ✅ User entity created
+- ✅ Task entity created
+- ⏳ Repository layer in progress
+- ⏳ Service layer
+- ⏳ Controller layer
+- ⏳ Database integration
+- ⏳ REST API endpoints
+- ⏳ Testing with Postman
+
 ## Features
 
 - User registration
