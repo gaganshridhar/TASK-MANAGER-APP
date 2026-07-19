@@ -52,7 +52,7 @@ src
 1. Clone the repository
 
 ```
-git clone <repository-url>
+git clone https://github.com/gaganshridhar/TASK-MANAGER-APP.git
 ```
 
 2. Navigate to the project folder
