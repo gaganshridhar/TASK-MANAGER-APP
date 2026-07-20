@@ -1,6 +1,8 @@
 # Task Manager API
 
-A RESTful Task Manager application built using Spring Boot. This project allows users to manage their tasks through CRUD operations and demonstrates backend development concepts such as REST APIs, Spring Boot, JPA, Hibernate, and MySQL.
+A RESTful Task Manager backend application being built using Spring Boot. This project is a 
+learning and portfolio project focused on backend development with Java, Spring Boot, JPA,
+Hibernate, and MySQL.
 
 ## Current Progress
 
