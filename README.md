@@ -1,42 +1,36 @@
-# Task Manager API
+# Task Manager App
 
-A RESTful Task Manager backend application being built using Spring Boot. This project is a 
-learning and portfolio project focused on backend development with Java, Spring Boot, JPA,
-Hibernate, and MySQL.
+A backend Task Management application built using **Java**, **Spring Boot**, **Spring Data JPA**, **Maven**, and **MySQL**.
 
-## Current Progress
+This project is being developed to demonstrate backend software engineering concepts including REST APIs, layered architecture, authentication, database design, and CRUD operations.
 
-- ✅ Spring Boot project initialized
-- ✅ User entity created
-- ✅ Task entity created
-- ⏳ Repository layer in progress
-- ⏳ Service layer
-- ⏳ Controller layer
-- ⏳ Database integration
-- ⏳ REST API endpoints
-- ⏳ Testing with Postman
+---
 
-## Features
+## Features (Planned)
 
-- User registration
-- Create tasks
-- View tasks
-- Update tasks
-- Delete tasks
-- Assign tasks to users
-- Store data in MySQL
-- RESTful API endpoints
+- User Registration
+- User Login & Authentication
+- Create Tasks
+- View Tasks
+- Update Tasks
+- Delete Tasks
+- Search Tasks
+- Sort Tasks by Deadline
+- Sort Tasks by Creation Date
+- Mark Tasks as Completed
+
+---
 
 ## Technologies Used
 
 - Java
 - Spring Boot
 - Spring Data JPA
-- Hibernate
-- MySQL
 - Maven
-- Postman
+- MySQL
 - Git & GitHub
+
+---
 
 ## Project Structure
 
@@ -44,54 +38,101 @@ Hibernate, and MySQL.
 src
 ├── main
 │   ├── java
-│   │   ├── controller
-│   │   ├── service
-│   │   ├── repository
-│   │   ├── entity
-│   │   └── config
+│   │   └── com.gaganshridhar.taskmanager
+│   │       ├── config
+│   │       ├── controller
+│   │       ├── dto
+│   │       ├── entity
+│   │       ├── exception
+│   │       ├── repository
+│   │       ├── security
+│   │       ├── service
+│   │       └── util
 │   └── resources
+│
+└── test
 ```
 
-## Getting Started
+---
 
-### Prerequisites
+## Current Progress
 
-- Java JDK 25 (or 21)
-- Maven
-- MySQL
-- Git
+### Completed
 
-### Installation
+- Spring Boot project setup
+- Maven project configuration
+- Entity layer
+  - User Entity
+  - Task Entity
+- Repository layer
+  - UserRepository
+  - TaskRepository
+- DTO layer
+  - LoginRequest
+  - RegisterRequest
+  - TaskRequest
+  - TaskResponse
+  - AuthResponse
 
-1. Clone the repository
+### In Progress
+
+- Service Layer
+
+### Planned
+
+- Controllers
+- Authentication
+- Exception Handling
+- REST API Endpoints
+- Testing
+- JavaFX Desktop UI
+- Deployment
+
+---
+
+## Database Design
+
+### Users
+
+- id
+- username
+- password
+
+### Tasks
+
+- id
+- title
+- description
+- deadline
+- createdAt
+- completed
+- user_id (Foreign Key)
+
+Relationship:
 
 ```
-git clone https://github.com/gaganshridhar/TASK-MANAGER-APP.git
+One User
+      │
+      │
+      ▼
+Many Tasks
 ```
 
-2. Navigate to the project folder
-
-```
-cd TaskManager
-```
-
-3. Configure the database in `application.properties`.
-
-4. Run the project
-
-```
-mvn spring-boot:run
-```
+---
 
 ## Future Improvements
 
 - JWT Authentication
-- Role-based authorization
-- Pagination
-- Search and filtering
-- Swagger/OpenAPI documentation
-- Unit and integration tests
+- Password Encryption
+- Task Categories
+- Task Priorities
+- Reminder Notifications
+- JavaFX GUI
+- Docker Support
+- Deployment to Cloud
 
-## Author
+---
 
-Gagan Shridhar
+## Status
+
+🚧 This project is currently under active development.
