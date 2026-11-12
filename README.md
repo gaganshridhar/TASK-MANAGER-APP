@@ -1,15 +1,14 @@
 # Task Manager App
 
-A backend Task Management application built using **Java**, **Spring Boot**, **Spring Data JPA**, **Maven**, and **MySQL**.
+A Task Management application built using **Java, Spring Boot, Spring Data JPA, Maven, and MySQL**.
 
-This project is being developed to demonstrate backend software engineering concepts including REST APIs, layered architecture, authentication, database design, and CRUD operations.
+This project is being developed to demonstrate software engineering concepts such as REST API development, layered architecture, database design, user management, authentication, and CRUD operations.
 
----
+## Features
 
-## Features (Planned)
-
+### Planned Features
 - User Registration
-- User Login & Authentication
+- User Login
 - Create Tasks
 - View Tasks
 - Update Tasks
@@ -18,23 +17,49 @@ This project is being developed to demonstrate backend software engineering conc
 - Sort Tasks by Deadline
 - Sort Tasks by Creation Date
 - Mark Tasks as Completed
-
----
+- User-specific Task Management
 
 ## Technologies Used
 
 - Java
 - Spring Boot
 - Spring Data JPA
+- Spring Security (Password Encoding)
 - Maven
 - MySQL
 - Git & GitHub
 
----
+## Project Architecture
+
+The application follows a layered architecture:
+
+```text
+Client
+  |
+  v
+Controller Layer
+  |
+  v
+Service Layer
+  |
+  v
+Repository Layer
+  |
+  v
+MySQL Database
+```
+
+Each layer has a specific responsibility:
+
+- **Controller:** Handles incoming HTTP requests and returns HTTP responses.
+- **Service:** Contains business logic and application operations.
+- **Repository:** Handles database access using Spring Data JPA.
+- **Entity:** Represents the application's database entities.
+- **DTO:** Defines the structure of data transferred between the client and application.
 
 ## Project Structure
 
-```
+```text
 src
 ├── main
 │   ├── java
@@ -47,13 +72,13 @@ src
 │   │       ├── repository
 │   │       ├── security
 │   │       ├── service
+│   │       │   └── impl
 │   │       └── util
 │   └── resources
+│       └── application.properties
 │
 └── test
 ```
-
----
 
 ## Current Progress
 
@@ -61,78 +86,90 @@ src
 
 - Spring Boot project setup
 - Maven project configuration
-- Entity layer
+- Entity Layer
   - User Entity
   - Task Entity
-- Repository layer
+- Repository Layer
   - UserRepository
   - TaskRepository
-- DTO layer
+- DTO Layer
   - LoginRequest
   - RegisterRequest
   - TaskRequest
   - TaskResponse
   - AuthResponse
+- Service Layer
+  - AuthService and AuthServiceImpl
+  - TaskService and TaskServiceImpl
+- BCrypt password encoding configuration
 
 ### In Progress
 
-- Service Layer
+- Controller Layer
+  - AuthController
+  - TaskController
 
 ### Planned
 
-- Controllers
-- Authentication
-- Exception Handling
-- REST API Endpoints
-- Testing
+- Complete REST API implementation
+- Input validation
+- Exception handling
+- Secure user authentication and authorization
+- JWT-based authentication
+- API testing using Postman
+- Unit and integration testing
 - JavaFX Desktop UI
-- Deployment
-
----
+- Application deployment
 
 ## Database Design
 
-### Users
+### Users Table
 
-- id
-- username
-- password
+| Column | Description |
+|---|---|
+| id | Primary Key |
+| username | Username of the user |
+| password | Encoded user password |
 
-### Tasks
+### Tasks Table
 
-- id
-- title
-- description
-- deadline
-- createdAt
-- completed
-- user_id (Foreign Key)
+| Column | Description |
+|---|---|
+| id | Primary Key |
+| title | Task title |
+| description | Task description |
+| deadline | Task deadline |
+| createdAt | Task creation date and time |
+| completed | Task completion status |
+| user_id | Foreign Key referencing Users |
 
-Relationship:
+### Database Relationship
 
+One user can have multiple tasks.
+
+```text
+       Users
+         |
+         | 1
+         |
+         | 
+         | N
+       Tasks
 ```
-One User
-      │
-      │
-      ▼
-Many Tasks
-```
 
----
+The `user_id` foreign key establishes the relationship between a task and its owner.
 
 ## Future Improvements
 
 - JWT Authentication
-- Password Encryption
+- Role-based Authorization
 - Task Categories
 - Task Priorities
 - Reminder Notifications
-- JavaFX GUI
+- JavaFX Desktop GUI
 - Docker Support
-- Deployment to Cloud
+- Cloud Deployment
 
----
+## Project Status
 
-## Status
-
-🚧 This project is currently under active development.
+Currently under active development. The entity, repository, DTO, and service layers have been implemented. Controller development and API integration are the next steps.

@@ -18,8 +18,7 @@ public class TaskServiceImpl implements TaskService {
     private final TaskRepository taskRepository;
     private final UserRepository userRepository;
 
-    public TaskServiceImpl(TaskRepository taskRepository,
-                           UserRepository userRepository) {
+    public TaskServiceImpl(TaskRepository taskRepository, UserRepository userRepository) {
         this.taskRepository = taskRepository;
         this.userRepository = userRepository;
     }
@@ -72,9 +71,7 @@ public class TaskServiceImpl implements TaskService {
     }
 
     @Override
-    public TaskResponse updateTask(Long userId,
-                                   Long taskId,
-                                   TaskRequest taskRequest) {
+    public TaskResponse updateTask(Long userId, Long taskId, TaskRequest taskRequest) {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
