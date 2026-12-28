@@ -6,7 +6,9 @@ import com.gaganshridhar.taskmanager.dto.RegisterRequest;
 import com.gaganshridhar.taskmanager.entity.User;
 import com.gaganshridhar.taskmanager.repository.UserRepository;
 import com.gaganshridhar.taskmanager.service.AuthService;
-
+import com.gaganshridhar.taskmanager.exception.DuplicateUsernameException;
+import com.gaganshridhar.taskmanager.exception.InvalidCredentialsException;
+//import com.gaganshridhar.taskmanager.exception.ResourceNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +27,7 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse register(RegisterRequest registerRequest) {
 
         if (userRepository.findByUsername(registerRequest.getUsername()).isPresent()) {
-            return new AuthResponse("Username already exists");
+            throw new DuplicateUsernameException("Username already exists");
         }
 
         User user = new User();
@@ -49,14 +51,15 @@ public class AuthServiceImpl implements AuthService {
                 .orElse(null);
 
         if (user == null) {
-            return new AuthResponse("Invalid username or password");
+            //return new AuthResponse("Invalid username or password");
+            throw new InvalidCredentialsException("Invalid username or password");
         }
 
         if (!passwordEncoder.matches(
                 loginRequest.getPassword(),
                 user.getPassword())) {
-
-            return new AuthResponse("Invalid username or password");
+            //return new AuthResponse("Invalid username or password");
+            throw new InvalidCredentialsException("Invalid username or password");
         }
 
         return new AuthResponse("Login successful");

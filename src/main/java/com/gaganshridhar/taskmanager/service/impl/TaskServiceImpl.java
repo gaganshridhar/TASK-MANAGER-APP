@@ -7,7 +7,7 @@ import com.gaganshridhar.taskmanager.entity.User;
 import com.gaganshridhar.taskmanager.repository.TaskRepository;
 import com.gaganshridhar.taskmanager.repository.UserRepository;
 import com.gaganshridhar.taskmanager.service.TaskService;
-
+import com.gaganshridhar.taskmanager.exception.*;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -27,7 +27,7 @@ public class TaskServiceImpl implements TaskService {
     public TaskResponse createTask(Long userId, TaskRequest taskRequest) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         Task task = new Task();
 
@@ -46,7 +46,7 @@ public class TaskServiceImpl implements TaskService {
     public List<TaskResponse> getAllTasks(Long userId) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         return taskRepository.findByUser(user)
                 .stream()
@@ -58,13 +58,13 @@ public class TaskServiceImpl implements TaskService {
     public TaskResponse getTaskById(Long userId, Long taskId) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         Task task = taskRepository.findById(taskId)
-                .orElseThrow(() -> new RuntimeException("Task not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
         if (!task.getUser().getId().equals(user.getId())) {
-            throw new RuntimeException("Task does not belong to user");
+            throw new ResourceNotFoundException("Task not found");
         }
 
         return convertToResponse(task);
@@ -74,13 +74,13 @@ public class TaskServiceImpl implements TaskService {
     public TaskResponse updateTask(Long userId, Long taskId, TaskRequest taskRequest) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         Task task = taskRepository.findById(taskId)
-                .orElseThrow(() -> new RuntimeException("Task not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
         if (!task.getUser().getId().equals(user.getId())) {
-            throw new RuntimeException("Task does not belong to user");
+            throw new ResourceNotFoundException("Task not found");
         }
 
         task.setTitle(taskRequest.getTitle());
@@ -96,13 +96,13 @@ public class TaskServiceImpl implements TaskService {
     public void deleteTask(Long userId, Long taskId) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         Task task = taskRepository.findById(taskId)
-                .orElseThrow(() -> new RuntimeException("Task not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
         if (!task.getUser().getId().equals(user.getId())) {
-            throw new RuntimeException("Task does not belong to user");
+            throw new ResourceNotFoundException("Task not found");
         }
 
         taskRepository.delete(task);
@@ -112,7 +112,7 @@ public class TaskServiceImpl implements TaskService {
     public List<TaskResponse> searchTasks(Long userId, String keyword) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         return taskRepository
                 .findByUserAndTitleContainingIgnoreCase(user, keyword)
@@ -125,7 +125,7 @@ public class TaskServiceImpl implements TaskService {
     public List<TaskResponse> getTasksByDeadline(Long userId) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         return taskRepository.findByUserOrderByDeadlineAsc(user)
                 .stream()
@@ -137,7 +137,7 @@ public class TaskServiceImpl implements TaskService {
     public List<TaskResponse> getTasksByNewest(Long userId) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         return taskRepository.findByUserOrderByCreatedAtDesc(user)
                 .stream()
